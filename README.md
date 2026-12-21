@@ -36,3 +36,9 @@ independently. No secrets or build artifacts are committed here.
 - `assets/style.css`, `assets/app.js` — responsive styling, theme toggle, copy buttons, repo-link wiring.
 - `assets/logo.svg` — project mark.
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
+
+## AI disclosure
+
+The site includes an AI-assisted development disclosure on the home page,
+documentation page, and 404 page, matching the `AI_DISCLOSURE.md` in the main
+project repository.

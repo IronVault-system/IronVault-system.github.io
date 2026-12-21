@@ -22,6 +22,7 @@
           <li><a href="index.html#install">Install</a></li>
           <li><a href="index.html#security">Security</a></li>
           <li><a href="docs.html" class="is-active" aria-current="page">Docs</a></li>
+          <li><a href="#ai-disclosure">AI disclosure</a></li>
           <li><a data-repo-link href="docs.html">GitHub ↗</a></li>
         </ul>
       </nav>
@@ -51,6 +52,7 @@
         <li><a href="#consistency">Hooks &amp; snapshots</a></li>
         <li><a href="#recovery">Recovery</a></li>
         <li><a href="#security">Security model</a></li>
+        <li><a href="#ai-disclosure">AI disclosure</a></li>
         <li><a href="#limitations">Limitations</a></li>
         <li><a href="#commands">Command reference</a></li>
       </ul>
@@ -218,6 +220,19 @@ ironvault-agent --config /etc/ironvault/agent.toml restore &lt;snapshot-id&gt; &
         </ul>
       </section>
 
+      <section id="ai-disclosure">
+        <h2>AI-assisted development disclosure</h2>
+        <p>IronVault's source code, tests, documentation, packaging scripts, test harnesses, and this website were produced with <strong>substantial assistance from AI coding agents</strong> (including OpenCode agents powered by DeepSeek models), working from human-provided product requirements and review.</p>
+        <ul>
+          <li><strong>AI-generated code and documentation can contain mistakes.</strong> Every change should be reviewed by a human maintainer before being relied on in production.</li>
+          <li><strong>Review before production use.</strong> Perform your own code review, security review, restore drills, and operational validation, especially before relying on IronVault for important data or exposing the server to a network.</li>
+          <li><strong>Security-sensitive areas deserve extra scrutiny.</strong> This includes authentication, authorization scopes, TLS/mTLS, repository encryption, maintenance commands, installers, and the recovery environment.</li>
+          <li><strong>Test coverage has boundaries.</strong> Real test results are recorded in the repository's test documentation and known gaps in its limitations file; behavior not recorded there should not be assumed tested on your platform, filesystem, hardware, or threat model.</li>
+          <li><strong>Human maintainers remain responsible</strong> for the project, releases, licensing, and deployments. Mention of AI tools or models is not an endorsement by their vendors.</li>
+        </ul>
+        <p>The project uses established cryptographic primitives and libraries rather than inventing new cryptography, but AI assistance is not a substitute for independent security or cryptographic review.</p>
+      </section>
+
       <section id="limitations">
         <h2>Limitations</h2>
         <p>IronVault is an evolving project. Important boundaries of the current implementation:</p>
@@ -279,6 +294,7 @@ ironvault-agent --config /etc/ironvault/agent.toml restore &lt;snapshot-id&gt; &
           <li><a href="index.html">Home</a></li>
           <li><a href="index.html#install">Install</a></li>
           <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#ai-disclosure">AI disclosure</a></li>
           <li><a data-repo-link href="docs.html">Source ↗</a></li>
           <li><a data-repo-link="docs/protocol.md" data-repo-base="docs" href="docs.html">Protocol ↗</a></li>
         </ul>
@@ -286,7 +302,7 @@ ironvault-agent --config /etc/ironvault/agent.toml restore &lt;snapshot-id&gt; &
     </div>
     <div class="container" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px">
       <span>© <span data-year>2026</span> IronVault contributors · Apache-2.0</span>
-      <span>Static site for GitHub Pages — no trackers, no external CDNs.</span>
+      <span>Static site for GitHub Pages — no trackers, no external CDNs. AI-assisted development; see disclosure.</span>
     </div>
   </footer>
   <script src="assets/site-config.js"></script>
