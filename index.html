@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IronVault — Backup and recovery you can verify</title>
+  <meta name="description" content="IronVault is an open-source backup and recovery system with immutable content-addressed snapshots, HTTPS server, cross-platform agents, and a live recovery environment.">
+  <meta property="og:title" content="IronVault — Backup and recovery you can verify">
+  <meta property="og:description" content="Immutable restore points, content-addressed storage, server-authoritative retention, and a bootable Live Recovery environment.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="IronVault home">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>IronVault</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" data-nav>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a data-repo-link href="index.html" aria-label="GitHub repository">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">◐</button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Open source backup &amp; recovery</p>
+          <h1>Backups you can trust.<br><span>Restores you can prove.</span></h1>
+          <p class="lead">IronVault keeps historical, immutable restore points on your own HTTPS server, with content-addressed deduplication, server-authoritative retention, and a recovery environment that boots when your systems do not.</p>
+          <div class="hero-pills" aria-label="Highlights">
+            <span class="pill">Immutable snapshots</span>
+            <span class="pill">SHA-256 integrity</span>
+            <span class="pill">TLS &amp; optional mTLS</span>
+            <span class="pill">Linux · FreeBSD · Windows</span>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#install">Install IronVault</a>
+            <a class="btn btn-ghost-light" href="docs.html">Read the docs</a>
+          </div>
+          <p class="hero-note">Server-authoritative retention · read-only recovery credentials · optional encryption at rest.</p>
+        </div>
+        <div class="terminal" aria-label="Installation example">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <span>ironvault — quick install</span>
+          </div>
+          <div class="terminal-body">
+<pre><span class="dim">$</span> <span class="cmd">sudo ./scripts/install-linux-server.sh</span>
+<span class="dim">Generating development TLS certificates...</span>
+<span class="dim">configuration is valid (2 agent(s))</span>
+<span class="ok">Starting ironvault.service...</span>
+<span class="dim">IronVault Linux server installed.</span>
+  web interface:  <span class="cmd">https://&lt;server&gt;:8443/ui/</span>
+  admin password: /etc/ironvault/admin.password
+  systemd unit:   /usr/lib/systemd/system/ironvault.service
+
+<span class="dim">$</span> <span class="cmd">ironvault-agent --config /etc/ironvault/agent.toml backup --job etc-and-home</span>
+<span class="ok">job 'etc-and-home': snapshot ... committed (0 errors)</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Built around recovery</p>
+          <h2>History that survives client compromise</h2>
+          <p>A compromised agent can upload a bad new snapshot, but it cannot delete or rewrite the good restore points you already have.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⛨</div>
+            <h3>Immutable restore points</h3>
+            <p class="muted">Every snapshot is a complete, independent manifest. There is no online API to delete or modify committed history; retention is enforced by the server.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">◇</div>
+            <h3>Content-addressed storage</h3>
+            <p class="muted">Files are chunked with FastCDC, SHA-256 verified, deduplicated, and Zstandard-compressed. Unchanged blocks are reused between snapshots.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⏱</div>
+            <h3>Server-authoritative retention</h3>
+            <p class="muted">Daily windows plus deterministic monthly and yearly pins are computed over committed snapshots. Retention never depends on trust in the client.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚿</div>
+            <h3>Secure transport &amp; credentials</h3>
+            <p class="muted">TLS is mandatory. Use hashed bearer tokens or Argon2id login credentials with separate backup, read, and admin scopes, plus optional mutual TLS and revoked-certificate lists.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚙</div>
+            <h3>Web configuration UI</h3>
+            <p class="muted">A self-hosted admin interface at <code>/ui/</code> manages server paths, retention, and credentials with atomic config writes, audit logging, and login rate limiting.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">↻</div>
+            <h3>Hooks &amp; snapshots</h3>
+            <p class="muted">Run pre/post hooks for database dumps or quiescing, or use optional ZFS, Btrfs, or LVM filesystem snapshots for a consistent point-in-time view.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Architecture</p>
+          <h2>One backup format, from agent to recovery</h2>
+          <p>Agents initiate outbound HTTPS connections. The server owns storage, retention, and authorization. Recovery reuses the same manifest and block implementation.</p>
+        </div>
+        <div class="arch-flow" aria-label="Architecture overview">
+          <div class="arch-box">
+            <h3>Agents</h3>
+            <p>Finite scheduled backups and CLI access.</p>
+            <div class="arch-tags">
+              <span class="tag">Linux CLI</span>
+              <span class="tag">Windows CLI + GUI</span>
+              <span class="tag">FreeBSD CLI</span>
+              <span class="tag">VSS</span>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-box">
+            <h3>HTTPS server</h3>
+            <p>Verified uploads, scoped reads, atomic commits, retention, and optional web config UI.</p>
+            <div class="arch-tags">
+              <span class="tag">TLS / mTLS</span>
+              <span class="tag">Argon2id</span>
+              <span class="tag">Dedup</span>
+              <span class="tag">Audit log</span>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-box">
+            <h3>Repository &amp; recovery</h3>
+            <p>Complete manifests plus content-addressed blocks, restorable by agents or the live image.</p>
+            <div class="arch-tags">
+              <span class="tag">Live Recovery ISO</span>
+              <span class="tag">Disk restore</span>
+              <span class="tag">Mirror</span>
+              <span class="tag">Verify / GC</span>
+            </div>
+          </div>
+        </div>
+        <div class="flow-strip">
+          <strong>Recovery path:</strong> choose an earlier snapshot → verify blocks → restore files, a directory, or a whole disk. Live Recovery identifies target disks and asks for explicit confirmation before destructive writes.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Get started</p>
+          <h2>Easy installation, no configuration maze</h2>
+          <p>Each installer generates TLS certificates (or preserves an existing PKI set), server configuration, credentials, and a local agent config, validates everything, and starts the service.</p>
+        </div>
+        <div class="install-grid">
+          <div>
+            <h3>Linux server — one command</h3>
+            <div class="code-card">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>sudo ./scripts/install-linux-server.sh
+
+# Optional examples:
+sudo ./scripts/install-linux-server.sh --host backup.example
+sudo ./scripts/install-linux-server.sh --encrypt
+sudo ./scripts/install-linux-server.sh --no-start</code></pre>
+            </div>
+            <h3 style="margin-top:26px">FreeBSD server — one command</h3>
+            <div class="code-card">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>tar -xzf ironvault-freebsd-amd64.tar.gz
+cd ironvault-freebsd-amd64
+sudo sh install/install.sh</code></pre>
+            </div>
+            <h3 style="margin-top:26px">Packages</h3>
+            <div class="code-card">
+              <button class="copy-btn" type="button" data-copy>Copy</button>
+              <pre><code>./scripts/package-deb.sh   # Debian/Ubuntu .deb
+./scripts/package-rpm.sh   # Fedora/RHEL .rpm
+sh scripts/package-freebsd.sh   # FreeBSD .pkg (on FreeBSD)
+
+sudo apt install ./ironvault_0.1.0_amd64.deb
+sudo ironvault-setup</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h3>After installation</h3>
+            <ol class="step-list">
+              <li><strong>Open the web UI:</strong> <code>https://&lt;server&gt;:8443/ui/</code> and sign in with the <code>admin</code> login.</li>
+              <li><strong>Read the generated password:</strong> <code>sudo cat /etc/ironvault/admin.password</code> on Linux (or <code>/usr/local/etc/ironvault/admin.password</code> on FreeBSD).</li>
+              <li><strong>Run a test backup</strong> with the generated agent config, browse the snapshot, and restore a file.</li>
+              <li><strong>Replace development certificates</strong> with organizational PKI before production and back up the optional encryption key separately.</li>
+            </ol>
+            <p class="muted" style="margin-top:18px;font-size:13.5px">The config directory is owned by the <code>ironvault</code> service user so the web UI can atomically update <code>server.toml</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="security">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Security boundaries</p>
+          <h2>Honest guarantees, explicit limits</h2>
+          <p>IronVault is designed to preserve backup history even if a client is compromised. It does not invent cryptography or claim guarantees outside its threat model.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>What IronVault provides</h3>
+            <ul class="check-list">
+              <li><strong>Upload-only agent API:</strong> agents cannot delete, overwrite, or change retention of committed snapshots.</li>
+              <li><strong>Scoped reads:</strong> read credentials can only download blocks referenced by snapshots they own; read-only recovery credentials stay read-only.</li>
+              <li><strong>Existing primitives:</strong> SHA-256, Zstandard, Argon2id, rustls/ring, and optional XChaCha20-Poly1305 at rest — no custom cryptography.</li>
+              <li><strong>Integrity verification:</strong> blocks are verified on upload and before restore; <code>verify</code> checks every referenced block.</li>
+              <li><strong>Safe recovery:</strong> restore preservation, overwrite checks, path validation, and a bootable Debian Live Recovery image with disk confirmation.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What to know before deploying</h3>
+            <ul class="check-list">
+              <li><strong>Application-level immutability:</strong> server root can still alter repository files; use storage-level immutability and offsite copies for ransomware-grade protection.</li>
+              <li><strong>Optional encryption is server-side:</strong> blocks are encrypted at rest, but manifests and paths are not encrypted; this is not client-side end-to-end encryption.</li>
+              <li><strong>Consistency needs configuration:</strong> use pre/post hooks or filesystem snapshots for databases and applications; no built-in writer coordination.</li>
+              <li><strong>Accounts and ownership:</strong> manifests preserve mode and mtime, not uid/gid; container or root-owned data may need matching UIDs or admin <code>chown</code>.</li>
+              <li><strong>Test restores:</strong> keep verifying restore points, monitor retention, and keep encryption keys and development CA keys safe.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout" style="margin-top:22px">
+          <div>
+            <strong>Why not “just sync files”?</strong>
+            A sync tool mirrors corruption and deletion. IronVault commits new restore points instead of mutating old ones, and a recovery credential can read history even when the primary server is unavailable — that is the property recovery depends on.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Project status</p>
+          <h2 id="status-heading">Tested in real environments</h2>
+          <p>Verified on Linux cloud VMs (Debian, Fedora, Arch), a Linux host with Docker containers, a FreeBSD 15.2 VM, a Windows 11 VM, and a bootable Live Recovery ISO. See the documentation for exact test results and known limitations.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="docs.html">Read documentation</a>
+          <a class="btn btn-secondary" href="docs.html#limitations">Known limitations</a>
+          <a class="btn btn-secondary" href="docs.html#install">Installation guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" width="30" height="30">
+          <span>IronVault</span>
+        </a>
+        <p style="margin-top:12px;max-width:430px">Open-source backup and recovery with immutable restore points and a bootable recovery environment.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="docs.html#limitations">Limitations</a></li>
+          <li><a data-repo-link href="index.html">Source ↗</a></li>
+          <li><a data-repo-link="docs/linux-freebsd-testing.md" data-repo-base="docs" href="index.html">Test notes ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px">
+      <span>© <span data-year>2026</span> IronVault contributors · Apache-2.0</span>
+      <span>Static site for GitHub Pages — no trackers, no external CDNs.</span>
+    </div>
+  </footer>
+  <script src="assets/site-config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

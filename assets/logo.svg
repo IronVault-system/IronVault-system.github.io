@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IronVault">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d6fd8"/>
+      <stop offset="1" stop-color="#0b3a67"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M32 9 49 16v14c0 11.2-6.9 19.4-17 25-10.1-5.6-17-13.8-17-25V16L32 9Z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M22 23h20M22 31h20M22 39h20" stroke="#9fd4ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 17v30" stroke="#9fd4ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="4.2" fill="#ffffff"/>
+</svg>

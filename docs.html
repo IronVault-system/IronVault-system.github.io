@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — IronVault</title>
+  <meta name="description" content="IronVault documentation overview: installation, configuration, architecture, security model, and limitations.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="IronVault home">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>IronVault</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" data-nav>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#architecture">Architecture</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="index.html#security">Security</a></li>
+          <li><a href="docs.html" class="is-active" aria-current="page">Docs</a></li>
+          <li><a data-repo-link href="docs.html">GitHub ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">◐</button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <p class="eyebrow">Documentation</p>
+      <h1>Everything you need to run IronVault</h1>
+      <p>Quick start, configuration, recovery, security model, and the honest boundaries of the current implementation.</p>
+    </div>
+  </section>
+
+  <div class="container doc-layout">
+    <aside class="doc-sidebar" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#install">Installation</a></li>
+        <li><a href="#configure">Server &amp; agents</a></li>
+        <li><a href="#web-ui">Web configuration UI</a></li>
+        <li><a href="#consistency">Hooks &amp; snapshots</a></li>
+        <li><a href="#recovery">Recovery</a></li>
+        <li><a href="#security">Security model</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#commands">Command reference</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-content">
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>IronVault is a backup and recovery system built around reliable backup history. A shared Rust core implements the snapshot format, content-defined chunking, deduplication, retention, restore, and diff. The same implementation is used by the Linux/FreeBSD/Windows agents and the Debian Live Recovery environment.</p>
+        <ul>
+          <li><strong>Server:</strong> HTTPS API, per-credential scopes, optional mTLS, optional repository encryption at rest, server-authoritative retention, integrity verification, GC, mirroring, and an embedded configuration web UI.</li>
+          <li><strong>Agents:</strong> finite scheduled backups, per-job locking, run reports, browse, diff, alternate/original restore with preservation, raw disk backup, Windows VSS, hooks, and optional ZFS/Btrfs/LVM filesystem snapshots.</li>
+          <li><strong>Live Recovery:</strong> bootable Debian image with a recovery CLI and graphical console for browsing restore points, restoring files, and restoring whole-disk images to a target disk with explicit confirmation.</li>
+        </ul>
+        <p class="muted">This site is a project overview. The repository's <code>docs/</code> directory contains the detailed protocol, format, architecture, Windows, Live Recovery, and test notes.</p>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <h3>Linux server — one command</h3>
+        <pre><code>sudo ./scripts/install-linux-server.sh</code></pre>
+        <p>The script builds release binaries if needed, installs them to <code>/usr/local/sbin</code>, creates the <code>ironvault</code> system user, generates TLS certificates unless a complete set exists, writes <code>/etc/ironvault/server.toml</code> with an agent token and web-admin login, creates <code>agent.token</code>, <code>admin.password</code>, and <code>agent.toml</code>, installs a systemd unit, and starts the service when systemd is active.</p>
+        <ul>
+          <li><code>--host backup.example</code> adds names/IPs to generated development certificate SANs.</li>
+          <li><code>--encrypt</code> generates <code>server.key</code> and enables repository encryption at rest.</li>
+          <li><code>--admin-login</code>, <code>--admin-password</code>, <code>--agent-id</code>, <code>--agent-token</code>, <code>--listen</code>, and <code>--prefix</code> customize generated configuration.</li>
+          <li><code>--no-start</code> configures without starting; <code>--no-systemd</code> skips the unit for containers.</li>
+          <li>Re-running preserves existing configuration unless <code>--force-config</code> is given.</li>
+        </ul>
+        <h3>FreeBSD server — one command</h3>
+        <pre><code>tar -xzf ironvault-freebsd-amd64.tar.gz
+cd ironvault-freebsd-amd64
+sudo sh install/install.sh</code></pre>
+        <p>The FreeBSD installer performs the same configuration flow, installs an rc.d service (<code>service ironvault status|restart|stop</code>), writes secrets to <code>/usr/local/etc/ironvault/</code>, and starts the daemon as the <code>ironvault</code> user.</p>
+        <h3>Distribution packages</h3>
+        <pre><code>./scripts/package-deb.sh           # dist/linux/ironvault_0.1.0_amd64.deb
+./scripts/package-rpm.sh           # dist/linux/ironvault-0.1.0-1.*.x86_64.rpm
+sh scripts/package-freebsd.sh      # dist/freebsd/ironvault-0.1.0.pkg (on FreeBSD)
+
+sudo apt install ./ironvault_0.1.0_amd64.deb
+sudo ironvault-setup</code></pre>
+        <p>Packages install binaries, the service unit, examples, and <code>ironvault-setup</code>; setup generates the same TLS/configuration/credentials and enables the service. Local-build packages are unsigned; production distribution needs signing.</p>
+      </section>
+
+      <section id="configure">
+        <h2>Server &amp; agent configuration</h2>
+        <p>The server owns storage, retention, and authorization. Clients authenticate with hashed bearer tokens or Argon2id login credentials and have only the scopes they are granted.</p>
+        <pre><code># server.toml (excerpt)
+config_version = 1
+
+[server]
+listen = "0.0.0.0:8443"
+cert_file = "/etc/ironvault/tls/server-cert.pem"
+key_file = "/etc/ironvault/tls/server-key.pem"
+repository = "/var/lib/ironvault/repository"
+
+[retention]
+daily_days = 30
+monthly_months = 12
+yearly_years = 0
+
+[[agents]]
+id = "laptop"
+token_sha256 = "&lt;64-char hex SHA-256&gt;"
+scopes = ["backup", "read"]
+
+[[agents]]
+id = "laptop-recovery"
+agent_id = "laptop"
+token_sha256 = "&lt;64-char hex SHA-256&gt;"
+scopes = ["read"]
+
+[[agents]]
+id = "admin"
+login = "admin"
+password_hash = "$argon2id$..."
+scopes = ["admin"]</code></pre>
+        <ul>
+          <li><code>backup</code> uploads blocks and commits snapshots; <code>read</code> lists/downloads snapshots owned by the mapped <code>agent_id</code>; <code>admin</code> is only for the configuration UI/API.</li>
+          <li>Separate read-only recovery credentials can share an <code>agent_id</code> with a backup credential and cannot upload or change configuration.</li>
+          <li>Use <code>ironvault-server hash-token</code>, <code>hash-password</code>, and <code>gen-encryption-key</code> to generate secrets. Optional mTLS uses <code>client_ca_file</code> and revoked SHA-256 fingerprints.</li>
+        </ul>
+        <pre><code># /etc/ironvault/agent.toml (excerpt)
+config_version = 1
+
+[agent]
+id = "laptop"
+server_url = "https://backup.example:8443"
+ca_cert = "/etc/ironvault/ca.pem"
+token_file = "/etc/ironvault/agent.token"
+state_dir = "/var/lib/ironvault-agent"
+
+[[jobs]]
+name = "home-docs"
+paths = ["/home/alice/docs", "/home/alice/photos"]
+exclude = ["*.tmp", ".cache/**"]</code></pre>
+      </section>
+
+      <section id="web-ui">
+        <h2>Web configuration UI</h2>
+        <p>The server embeds a self-hosted admin interface at <code>https://&lt;server&gt;:8443/ui/</code> (<code>/</code> serves it; <code>/admin</code> redirects). It uses only the <code>admin</code> scope with HTTP Basic over HTTPS; credentials are kept in page memory, with no cookies or server-side sessions.</p>
+        <ul>
+          <li>Edit server listen/TLS/mTLS/repository/encryption paths, revoked certificate fingerprints, retention policy, and agent credentials/scopes.</li>
+          <li>Never returns stored hashes or plaintext secrets. New tokens are hashed with SHA-256 and new passwords with Argon2id; blank secret fields preserve existing hashes.</li>
+          <li>Changes are validated and written atomically to <code>server.toml</code> (mode <code>0600</code>). Agent and retention changes apply immediately; changes to <code>[server]</code> settings require a restart.</li>
+          <li>Config saves/reloads append JSON-line audit events (no secrets) to sibling <code>audit.log</code> mode <code>0600</code>.</li>
+          <li>Five consecutive failed Basic logins for a login name lock that login for five minutes (<code>429</code>); other logins and bearer tokens are unaffected.</li>
+          <li><code>POST /api/v1/admin/reload</code> or Unix <code>SIGHUP</code> reloads agents/retention after external edits; invalid files are rejected without replacing active credentials.</li>
+          <li>The UI cannot browse/restore/delete snapshots, run GC/verify, rotate keys, or issue certificates. Those remain CLI/server operations.</li>
+        </ul>
+        <p class="muted">The server must be started with <code>run --config &lt;path&gt;</code> and its config directory must be writable by the service user. The installers configure this ownership automatically.</p>
+      </section>
+
+      <section id="consistency">
+        <h2>Hooks &amp; filesystem snapshots</h2>
+        <p>For application or filesystem consistency, jobs can run pre/post hooks and optionally read through a temporary native snapshot:</p>
+        <pre><code>[[jobs]]
+name = "postgres-and-dumps"
+paths = ["/var/lib/postgresql", "/var/backups/ironvault"]
+exclude = ["*.tmp"]
+pre_backup = ["timeout 300 pg_dump -Fc --file /var/backups/ironvault/app.dump appdb"]
+post_backup = ["rm -f /var/backups/ironvault/app.dump"]
+
+filesystem_snapshot = "zfs"   # none (default), zfs, btrfs, lvm
+# snapshot_temp_dir = "/var/tmp/ironvault-snapshots"
+# snapshot_size = "1G"</code></pre>
+        <ul>
+          <li>Hooks run in order via <code>/bin/sh -c</code> on Unix or <code>cmd.exe /C</code> on Windows with the agent's privileges, and receive <code>IRONVAULT_AGENT_ID</code>, <code>IRONVAULT_JOB</code>, <code>IRONVAULT_RUN_ID</code>, <code>IRONVAULT_HOOK</code>, and <code>IRONVAULT_HOOK_INDEX</code>.</li>
+          <li>A failed pre-hook aborts before scanning (post hooks still run for cleanup). A failed post-hook after a successful scan marks the run partial while preserving any committed snapshot.</li>
+          <li><strong>ZFS</strong> snapshots the containing dataset and reads through <code>.zfs/snapshot/&lt;name&gt;</code>; <strong>Btrfs</strong> requires each source to be a subvolume root; <strong>LVM</strong> creates and mounts an LV snapshot read-only under the temp root. Temporary snapshots are cleaned up afterward.</li>
+          <li>Providers require the corresponding tools and privileges. Hooks are trusted local configuration with no built-in timeout/sandbox; wrap long commands with <code>timeout</code> if needed.</li>
+          <li>Windows VSS (<code>use_vss = true</code>) is mutually exclusive with <code>filesystem_snapshot</code>.</li>
+        </ul>
+      </section>
+
+      <section id="recovery">
+        <h2>Recovery</h2>
+        <h3>From an agent</h3>
+        <pre><code>ironvault-agent --config /etc/ironvault/agent.toml history
+ironvault-agent --config /etc/ironvault/agent.toml browse &lt;snapshot-id&gt;
+ironvault-agent --config /etc/ironvault/agent.toml diff &lt;old&gt; &lt;new&gt; &lt;path&gt;
+ironvault-agent --config /etc/ironvault/agent.toml restore &lt;snapshot-id&gt; &lt;path&gt; \
+    --to /tmp/restore-here
+ironvault-agent --config /etc/ironvault/agent.toml restore &lt;snapshot-id&gt; &lt;path&gt; \
+    --overwrite</code></pre>
+        <p>Restoring over an existing file preserves the previous version by default; overwrite requires an explicit flag. Restored blocks and whole-file hashes are verified.</p>
+        <h3>Live Recovery environment</h3>
+        <p>The bootable Debian image provides both a serial recovery CLI and a graphical console (Xorg + Openbox + Tkinter). It can browse snapshots, diff text-like files, mount target filesystems, restore files, discover disks, and restore whole-disk or partition images with a two-step target confirmation.</p>
+        <ul>
+          <li>Before destructive disk writes, confirm the target disk identity explicitly; the image refuses unsafe mounts and verifies restored bytes.</li>
+          <li>Live Recovery is a Debian Linux image. Raw disk images captured from Windows or FreeBSD can be stored in the same repository format and restored from the environment or by agents on supported platforms.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>Security model</h2>
+        <ul>
+          <li><strong>History survives client compromise:</strong> online snapshot deletion/modification endpoints do not exist. A compromised agent can upload unwanted new snapshots but cannot erase retained restore points.</li>
+          <li><strong>Server-authoritative retention:</strong> daily windows and deterministic monthly/yearly pins are enforced server-side; agents cannot change policy.</li>
+          <li><strong>Least privilege:</strong> backup, read, and admin scopes are separate. Snapshot-scoped block downloads prevent a read credential from fetching arbitrary repository blocks.</li>
+          <li><strong>No custom crypto:</strong> SHA-256, Zstandard, Argon2id, rustls/ring, and optional XChaCha20-Poly1305 at rest use established implementations.</li>
+          <li><strong>Transport:</strong> TLS is mandatory; optional mTLS requires CA-signed client certificates and checks revoked DER SHA-256 fingerprints at handshake time.</li>
+          <li><strong>Application-level immutability:</strong> a compromised server process or root administrator can still alter repository files. Use storage-level immutability, separate admin credentials, and offline/offsite copies for stronger guarantees.</li>
+          <li><strong>Encryption scope:</strong> optional encryption-at-rest encrypts blocks only; manifests, snapshot IDs, paths, and hashes are not encrypted. It is not client-side end-to-end encryption.</li>
+        </ul>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <p>IronVault is an evolving project. Important boundaries of the current implementation:</p>
+        <ul>
+          <li>No online certificate enrollment/ACME, automatic certificate rotation, or TLS hot reload; rotation is replace certificates → deploy → revoke old fingerprint → restart. There is no CRL/OCSP responder.</li>
+          <li>No SQLite/PostgreSQL metadata layer; manifests are JSON files and GC/listing scan them, suitable for small/medium single-node deployments.</li>
+          <li>No native S3 API replication; <code>mirror</code> copies to a local or mounted directory and is admin-triggered.</li>
+          <li>Snapshot manifests store mode and mtime, not uid/gid ownership. Root- or container-owned files with restrictive permissions may need matching UIDs or an administrator <code>chown</code>.</li>
+          <li>Linux filesystem snapshot providers (ZFS/Btrfs/LVM) were verified with injected fake tools and path-mapping tests, not live ZFS/Btrfs/LVM volumes in this environment. Hooks were verified end-to-end on Linux and FreeBSD.</li>
+          <li>Database/application consistency depends on correctly configured hooks; there is no built-in writer coordination or VSS restore integration.</li>
+          <li>Windows privileged helper/service separation, installer signing, and physical-hardware/Secure Boot verification are not implemented.</li>
+          <li>Diff is for text-like files up to 1 MiB; JSON/CSV/TSV/XML get structured summaries. There is no rename detection.</li>
+          <li>Server config web UI is configuration-only: no snapshot browsing/restoring, GC/verify/rotation actions, or live reload of <code>[server]</code> settings (listen/TLS/repository/encryption/mTLS require restart).</li>
+          <li>Distribution packages built by the repository scripts are unsigned local-build artifacts; no hosted apt/yum/pkg repository is provided.</li>
+          <li>CI configuration is provided in the repository; live GitHub Actions execution is not claimed by this site.</li>
+        </ul>
+      </section>
+
+      <section id="commands">
+        <h2>Command reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ironvault-server validate-config --config server.toml</code></td><td>Validate server configuration and encryption key file.</td></tr>
+              <tr><td><code>ironvault-server run --config server.toml</code></td><td>Run HTTPS server (also serves <code>/ui/</code>).</td></tr>
+              <tr><td><code>ironvault-server verify --config server.toml</code></td><td>Verify every block referenced by committed snapshots.</td></tr>
+              <tr><td><code>ironvault-server enforce-retention --config server.toml --gc</code></td><td>Apply retention and optionally run mark-and-sweep GC.</td></tr>
+              <tr><td><code>ironvault-server gc --config server.toml</code></td><td>Remove unreferenced blocks safely.</td></tr>
+              <tr><td><code>ironvault-server mirror --config server.toml --to /mnt/offsite</code></td><td>Replicate snapshots and blocks idempotently.</td></tr>
+              <tr><td><code>ironvault-server rotate-key --config server.toml --new-key-file new.key</code></td><td>Re-encrypt blocks offline with a new key (stop server first).</td></tr>
+              <tr><td><code>ironvault-server list --config server.toml</code></td><td>List committed snapshot summaries.</td></tr>
+              <tr><td><code>ironvault-server hash-token / hash-password</code></td><td>Hash a bearer token (SHA-256) or login password (Argon2id) from stdin.</td></tr>
+              <tr><td><code>ironvault-server gen-dev-certs / gen-encryption-key / issue-client-cert</code></td><td>Development certificates, encryption key, and mTLS client certificates.</td></tr>
+              <tr><td><code>ironvault-agent backup --job NAME</code></td><td>Run a backup job and commit a snapshot.</td></tr>
+              <tr><td><code>ironvault-agent history / browse / diff / restore</code></td><td>Inspect and recover snapshot data; use a read-only recovery credential where possible.</td></tr>
+              <tr><td><code>ironvault-agent backup-disk --device /dev/sdX</code></td><td>Capture a raw disk/partition image (requires privileges).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" width="30" height="30">
+          <span>IronVault</span>
+        </a>
+        <p style="margin-top:12px;max-width:430px">Open-source backup and recovery with immutable restore points and a bootable recovery environment.</p>
+      </div>
+      <div>
+        <strong>Explore</strong>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a data-repo-link href="docs.html">Source ↗</a></li>
+          <li><a data-repo-link="docs/protocol.md" data-repo-base="docs" href="docs.html">Protocol ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px">
+      <span>© <span data-year>2026</span> IronVault contributors · Apache-2.0</span>
+      <span>Static site for GitHub Pages — no trackers, no external CDNs.</span>
+    </div>
+  </footer>
+  <script src="assets/site-config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
