@@ -21,6 +21,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links" data-nav>
           <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#security">Security</a></li>
@@ -116,6 +117,69 @@
             <p class="muted">Run pre/post hooks for database dumps or quiescing, or use optional ZFS, Btrfs, or LVM filesystem snapshots for a consistent point-in-time view.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Screenshots</p>
+          <h2 id="screenshots-heading">The desktop app and bootable recovery console</h2>
+          <p>IronVault is more than a server and CLI: a native Windows desktop app drives backups, scheduling, restores, and disk capture, while the Live Recovery environment boots a full graphical recovery console when a machine will not start.</p>
+        </div>
+        <div class="shot-group">
+          <div class="shot-group-head">
+            <h3>Windows desktop app</h3>
+            <span class="tag">Tested in a Windows 11 VM</span>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot">
+              <a href="assets/screenshots/windows-gui.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-gui.jpg" alt="IronVault Windows desktop app showing the Backup page with job queue, last run report, Task Scheduler controls, and activity log" loading="lazy" width="800" height="655">
+              </a>
+              <figcaption><strong>Windows app — backup workspace</strong>Choose a job, run a backup, review the last run, schedule daily backups through Windows Task Scheduler, and follow the activity log.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-restored-desktop.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-restored-desktop.jpg" alt="Windows 11 desktop after booting a 64 GiB disk restored from an IronVault disk image snapshot" loading="lazy" width="1100" height="688">
+              </a>
+              <figcaption><strong>Whole-disk recovery proof</strong>A 64 GiB Windows disk image restored through Live Recovery, booting back into Windows 11 in QEMU/KVM with OVMF.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="shot-group">
+          <div class="shot-group-head">
+            <h3>Live Recovery environment</h3>
+            <span class="tag">Bootable Debian image · Xorg + Openbox</span>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot">
+              <a href="assets/screenshots/live-gui.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/live-gui.png" alt="Live Recovery console showing the Recovery points page with a list of committed snapshots" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Recovery Points</strong>Read-only server access lists committed snapshots with jobs, file counts, disk counts, sizes, and timestamps.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/live-restore-files.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/live-restore-files.png" alt="Live Recovery console showing the Restore Files page with snapshot path selection and target directory" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Restore Files</strong>Pick a snapshot and path, choose a mounted target filesystem, and restore with explicit overwrite/preserve options.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/live-diff.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/live-diff.png" alt="Live Recovery console showing a unified diff between two restore points" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Diff / Compare</strong>Compare two recovery points with a unified diff before choosing which version to restore.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/live-disk-plan.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/live-disk-plan.png" alt="Live Recovery console showing whole-disk restore planning and confirmation code" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Whole-disk restore</strong>Discover the target disk, generate a read-only plan, and enter a confirmation code before writing a verified disk image.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="muted small">Screenshots are from the recorded Windows 11 and Live Recovery VM test runs. Click any image to open it at full size.</p>
       </div>
     </section>
 
@@ -296,6 +360,7 @@ sudo ironvault-setup</code></pre>
         <strong>Explore</strong>
         <ul class="footer-links">
           <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="docs.html">Docs</a></li>

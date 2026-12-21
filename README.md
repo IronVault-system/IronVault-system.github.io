@@ -35,6 +35,7 @@ independently. No secrets or build artifacts are committed here.
 - `docs.html` — documentation overview (installation, configuration, web UI, hooks/snapshots, recovery, limitations, commands).
 - `assets/style.css`, `assets/app.js` — responsive styling, theme toggle, copy buttons, repo-link wiring.
 - `assets/logo.svg` — project mark.
+- `assets/screenshots/` — Windows desktop app, restored Windows disk, and Live Recovery GUI screenshots from VM test runs.
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
 
 ## AI disclosure
