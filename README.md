@@ -13,27 +13,17 @@ python3 -m http.server 8080
 
 ## Publish to GitHub Pages (separate repository)
 
-1. Create a new GitHub repository (for example `ironvault-website`).
-2. Set the repository URL in `assets/site-config.js`:
+This repository is published at
+<https://github.com/IronVault-system/IronVault-system.github.io> and deployed
+with GitHub Pages at <https://ironvault-system.github.io/>.
 
-   ```js
-   window.IRONVAULT_SITE = {
-     repoUrl: "https://github.com/your-org/ironvault",
-     docsRepoUrl: "https://github.com/your-org/ironvault"
-   };
-   ```
+`assets/site-config.js` points repository links at
+<https://github.com/IronVault-system/ironvault>. Links marked with
+`data-repo-link` are hidden if the URL is empty.
 
-   Links marked with `data-repo-link` are hidden when the URL is empty.
-3. Commit and push this repository (or add it as a remote):
-
-   ```bash
-   git remote add origin git@github.com:your-org/ironvault-website.git
-   git push -u origin main
-   ```
-4. In the repository settings, set **Pages → Build and deployment** to
-   **GitHub Actions**. The workflow at `.github/workflows/pages.yml` uploads
-   the static site and deploys it to `https://your-org.github.io/ironvault-website/`
-   (or your custom domain).
+GitHub Pages is configured to build with **GitHub Actions**; the workflow at
+`.github/workflows/pages.yml` uploads the static site and deploys it on pushes
+to `main`.
 
 The site lives in its own repository so the main IronVault source repository
 stays focused on the backup system and the website can be versioned/deployed

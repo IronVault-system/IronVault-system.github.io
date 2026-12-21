@@ -1,6 +1,5 @@
-// Update this when the project repository is published on GitHub. Leave empty
-// to hide repository links.
+// Public project repository links.
 window.IRONVAULT_SITE = {
-  repoUrl: "",
-  docsRepoUrl: ""
+  repoUrl: "https://github.com/IronVault-system/ironvault",
+  docsRepoUrl: "https://github.com/IronVault-system/ironvault"
 };
