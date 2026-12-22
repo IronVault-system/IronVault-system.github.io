@@ -230,7 +230,7 @@
         <div class="shot-group">
           <div class="shot-group-head">
             <h3>MySQL 8.4.7 structured-data storage test</h3>
-            <span class="tag">Windows 11 VM · 14.9M rows · 6 GiB disks · Live Recovery restore verified</span>
+            <span class="tag">Windows 11 VM · 14.9M rows · 6 GiB disks · both disks restored &amp; verified</span>
           </div>
           <div class="shot-grid">
             <figure class="shot">
@@ -273,11 +273,12 @@
                 <tr><td>Data snapshot in repository (blocks + manifest)</td><td>675.27 MiB · 708,076,416 bytes</td><td>16.486%</td></tr>
                 <tr><td>Saved on data disk by compression + dedup</td><td>3,420.73 MiB · 3,586,890,880 bytes</td><td>83.514%</td></tr>
                 <tr><td><strong>Both snapshots combined in repository</strong></td><td><strong>950.19 MiB · 996,343,174 bytes</strong></td><td><strong>15.465% of 6 GiB</strong></td></tr>
-                <tr><td>Restore verification</td><td>Whole-disk SHA-256 match + restored <code>shopdb.sql</code> SHA-256 match</td><td>—</td></tr>
+                <tr><td>Dump disk Live Recovery restore (212 s)</td><td>Whole-disk SHA-256 match + restored <code>shopdb.sql</code> SHA-256 match</td><td>—</td></tr>
+                <tr><td>InnoDB data disk Live Recovery restore (150 s)</td><td>Whole-disk SHA-256 match + all 180 restored data-directory files matched source hashes</td><td>—</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted small" style="margin-top:12px">A real MySQL 8.4.7 server was populated with 14.9 million rows across five tables and dumped with <code>mysqldump</code>. The SQL dump disk stored at 13.4% of raw and the InnoDB data disk at 16.5% of raw — ordinary structured data compresses far better than the randomized stress test. The SQL dump volume was restored byte-for-byte through the Live Recovery ISO, and the repository passed <code>ironvault-server verify</code>. The repository was plaintext (no encryption configured) and the 4 GiB InnoDB snapshot was not separately restored.</p>
+          <p class="muted small" style="margin-top:12px">A real MySQL 8.4.7 server was populated with 14.9 million rows across five tables and dumped with <code>mysqldump</code>. The SQL dump disk stored at 13.4% of raw and the InnoDB data disk at 16.5% of raw — ordinary structured data compresses far better than the randomized stress test. Both volumes were restored byte-for-byte through the Live Recovery ISO: the 2 GiB SQL dump disk in 212 s and the 4 GiB InnoDB data disk in 150 s, with whole-disk SHA-256 matches and all restored file hashes matching the Windows source. The repository passed <code>ironvault-server verify</code>. The repository was plaintext (no encryption configured).</p>
         </div>
         <p class="muted small">Screenshots are from the recorded Windows 11 and Live Recovery VM test runs. Click any image to open it at full size.</p>
       </div>
@@ -299,9 +300,9 @@
           </figure>
           <figure class="shot">
             <a href="assets/diagrams/time-comparison.svg" target="_blank" rel="noopener noreferrer">
-              <img src="assets/diagrams/time-comparison.svg" alt="Grouped horizontal bar chart of measured backup and restore duration: 2 GiB randomized disk backup 240.77 s and restore 264 s; 2 GiB MySQL SQL dump disk backup about 236 s and restore 212 s; 4 GiB MySQL InnoDB data disk backup 510.05 s and restore not tested." loading="lazy" width="1280" height="720">
+              <img src="assets/diagrams/time-comparison.svg" alt="Grouped horizontal bar chart of measured backup and restore duration: 2 GiB randomized disk backup 240.77 s and restore 264 s; 2 GiB MySQL SQL dump disk backup about 236 s and restore 212 s; 4 GiB MySQL InnoDB data disk backup 510.05 s and restore 150 s." loading="lazy" width="1280" height="720">
             </a>
-            <figcaption><strong>Time: backup and near-full disk restore in minutes</strong>Each 2 GiB disk backed up in about 4 minutes; Live Recovery restored the 2 GiB SQL dump disk in 3m 32s (212 s) and the randomized disk in 4m 24s (264 s). The 4 GiB InnoDB data disk took 8m 30s (510.05 s) to back up; its restore was not separately tested.</figcaption>
+            <figcaption><strong>Time: backup and near-full disk restore in minutes</strong>Each 2 GiB disk backed up in about 4 minutes; Live Recovery restored the 2 GiB SQL dump disk in 3m 32s (212 s), the 4 GiB InnoDB data disk in 2m 30s (150 s), and the randomized 2 GiB disk in 4m 24s (264 s). The 4 GiB InnoDB data disk took 8m 30s (510.05 s) to back up.</figcaption>
           </figure>
         </div>
         <p class="muted small" style="margin-top:14px">Timings include block scanning, chunking, SHA-256 hashing, Zstandard compression, HTTPS transfer, and disk I/O. Restore timings include block verification and writing the target disk. The SQL dump backup duration is approximate (~236 s) because its exact timer output was not captured; the randomized and InnoDB backup durations come from the agent's elapsed-time reports. See the screenshot gallery above and the <a href="https://github.com/IronVault-system/ironvault/blob/main/docs/windows-mysql-storage-test.md" target="_blank" rel="noopener noreferrer">full MySQL test report</a> for complete details and recovery verification.</p>
