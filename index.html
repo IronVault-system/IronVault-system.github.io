@@ -179,6 +179,53 @@
             </figure>
           </div>
         </div>
+        <div class="shot-group">
+          <div class="shot-group-head">
+            <h3>2 GiB randomized-disk storage test</h3>
+            <span class="tag">Windows 11 VM · Live Recovery restore verified</span>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot">
+              <a href="assets/screenshots/windows-2gb-disk-usage.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-2gb-disk-usage.png" alt="Windows Explorer This PC showing the IVOPT2G (G:) 2 GiB disk with 21.0 MB free of 1.99 GB" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Nearly full 2 GiB disk</strong>24 randomized mixed-type files totaling 2,010 MiB left only 21.0 MiB free on the NTFS volume.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-2gb-disk-files.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-2gb-disk-files.png" alt="Windows Explorer list view showing all 24 file names on the 2 GiB disk without displaying file contents" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>All 24 files, names only</strong>Word, PowerPoint, Excel, SQL, CSV, JSON, and text files are shown without displaying any file contents.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-2gb-disk-details.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-2gb-disk-details.png" alt="Windows Explorer details view showing file types, timestamps, and sizes on the 2 GiB disk" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>File details (top)</strong>Types, timestamps, and sizes confirm a mix of multi-hundred-megabyte Office files and smaller text-like files.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-2gb-disk-details-bottom.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-2gb-disk-details-bottom.png" alt="Windows Explorer details view scrolled to the bottom showing the remaining file sizes" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>File details (bottom)</strong>The rest of the listing shows the smaller SQL, CSV, JSON, and text files that filled the remaining disk space.</figcaption>
+            </figure>
+          </div>
+          <div class="table-wrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Measured item</th><th>Result</th><th>Share of raw disk</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Windows disk image (raw)</td><td>2.000 GiB · 2,147,483,648 bytes</td><td>100.000%</td></tr>
+                <tr><td>Files copied (24 randomized files)</td><td>2,010 MiB · 2,107,634,392 bytes · 21.0 MiB free</td><td>—</td></tr>
+                <tr><td>First snapshot in repository (blocks + manifest)</td><td>1.918 GiB · 2,059,036,035 bytes</td><td>95.881%</td></tr>
+                <tr><td>Saved by compression + deduplication</td><td>84.35 MiB · 88,447,613 bytes</td><td>4.119%</td></tr>
+                <tr><td>Restore verification</td><td>Whole-disk SHA-256 match + all 24 file SHA-256 matches</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted small" style="margin-top:12px">The files were deliberately high-entropy synthetic payloads, so 4.1% saving is a worst-case compression result, not typical document compression. The restored image was byte-for-byte identical and the repository passed <code>ironvault-server verify</code>.</p>
+        </div>
         <p class="muted small">Screenshots are from the recorded Windows 11 and Live Recovery VM test runs. Click any image to open it at full size.</p>
       </div>
     </section>
