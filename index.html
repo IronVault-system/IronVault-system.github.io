@@ -226,6 +226,58 @@
           </div>
           <p class="muted small" style="margin-top:12px">The files were deliberately high-entropy synthetic payloads, so 4.1% saving is a worst-case compression result, not typical document compression. The restored image was byte-for-byte identical and the repository passed <code>ironvault-server verify</code>.</p>
         </div>
+        <div class="shot-group">
+          <div class="shot-group-head">
+            <h3>MySQL 8.4.7 structured-data storage test</h3>
+            <span class="tag">Windows 11 VM · 14.9M rows · 6 GiB disks · Live Recovery restore verified</span>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot">
+              <a href="assets/screenshots/windows-mysql-disk-usage.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-mysql-disk-usage.png" alt="Windows Explorer This PC showing IVMYSQLDATA (M:) with 124 MB free of 3.99 GB and IVMYSQLDUMP (N:) with 9.16 MB free of 1.99 GB" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>Nearly full dump disk + InnoDB data disk</strong>The 2 GiB dump volume (N:) held a 2.02 GiB SQL dump with 9.16 MB free; the 4 GiB MySQL data volume (M:) held the InnoDB data directory with 124 MB free.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-mysql-dump-files.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-mysql-dump-files.png" alt="Windows Explorer list and details pane showing shopdb.sql, 2,070,377 KB, on IVMYSQLDUMP (N:) without displaying file contents" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>MySQL dump file, name and metadata only</strong><code>N:\shopdb.sql</code> is 2,070,377 KB (2,021.85 MiB / 1.97 GB); no SQL or file contents are shown.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-mysql-data-dir.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-mysql-data-dir.png" alt="Windows Explorer details view of M:\mysql-data showing InnoDB redo and doublewrite files, ibdata1, mysql.ibd and schema directories without file contents" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>MySQL data directory</strong>InnoDB redo and doublewrite files, system tablespaces, and schema folders are listed by name, type, and size without showing contents. Other MySQL metadata and undo files appear further down the folder.</figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="assets/screenshots/windows-mysql-shopdb-files.png" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshots/windows-mysql-shopdb-files.png" alt="Windows Explorer details view of M:\mysql-data\shopdb showing events.ibd 1,572,864 KB, order_items.ibd 847,872 KB, orders.ibd 835,584 KB, customers.ibd 360,448 KB, and products.ibd 65,536 KB" loading="lazy" width="1280" height="800">
+              </a>
+              <figcaption><strong>shopdb InnoDB tablespaces</strong>The five tables total 3,596 MiB of InnoDB files: <code>events.ibd</code> 1.5 GiB, <code>order_items.ibd</code> 828 MiB, <code>orders.ibd</code> 816 MiB, <code>customers.ibd</code> 352 MiB, and <code>products.ibd</code> 64 MiB.</figcaption>
+            </figure>
+          </div>
+          <div class="table-wrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Measured item</th><th>Result</th><th>Share of raw disk</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>SQL dump disk image (raw, 2 GiB)</td><td>2.000 GiB · 2,147,483,648 bytes</td><td>100.000%</td></tr>
+                <tr><td>Dump SQL file on disk</td><td>2,021.85 MiB · 2,120,065,100 bytes · 9.16 MiB free</td><td>98.723%</td></tr>
+                <tr><td>Dump snapshot in repository (blocks + manifest)</td><td>274.91 MiB · 288,266,808 bytes</td><td>13.423%</td></tr>
+                <tr><td>Saved on dump disk by compression + dedup</td><td>1,773.09 MiB · 1,859,216,840 bytes</td><td>86.577%</td></tr>
+                <tr><td>InnoDB data disk image (raw, 4 GiB)</td><td>4.000 GiB · 4,294,967,296 bytes</td><td>100.000%</td></tr>
+                <tr><td>InnoDB data directory files</td><td>3,948.72 MiB · 4,140,529,079 bytes</td><td>96.404%</td></tr>
+                <tr><td>Data snapshot in repository (blocks + manifest)</td><td>675.27 MiB · 708,076,416 bytes</td><td>16.486%</td></tr>
+                <tr><td>Saved on data disk by compression + dedup</td><td>3,420.73 MiB · 3,586,890,880 bytes</td><td>83.514%</td></tr>
+                <tr><td><strong>Both snapshots combined in repository</strong></td><td><strong>950.19 MiB · 996,343,174 bytes</strong></td><td><strong>15.465% of 6 GiB</strong></td></tr>
+                <tr><td>Restore verification</td><td>Whole-disk SHA-256 match + restored <code>shopdb.sql</code> SHA-256 match</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted small" style="margin-top:12px">A real MySQL 8.4.7 server was populated with 14.9 million rows across five tables and dumped with <code>mysqldump</code>. The SQL dump disk stored at 13.4% of raw and the InnoDB data disk at 16.5% of raw — ordinary structured data compresses far better than the randomized stress test. The SQL dump volume was restored byte-for-byte through the Live Recovery ISO, and the repository passed <code>ironvault-server verify</code>. The repository was plaintext (no encryption configured) and the 4 GiB InnoDB snapshot was not separately restored.</p>
+        </div>
         <p class="muted small">Screenshots are from the recorded Windows 11 and Live Recovery VM test runs. Click any image to open it at full size.</p>
       </div>
     </section>
