@@ -22,6 +22,7 @@
         <ul class="nav-links" data-nav>
           <li><a href="#features">Features</a></li>
           <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#results">Results</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#security">Security</a></li>
@@ -282,6 +283,31 @@
       </div>
     </section>
 
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Measured results</p>
+          <h2 id="results-heading">Storage saved and time spent, from real VM runs</h2>
+          <p>These diagrams summarize the recorded Windows 11 storage tests: how much disk space IronVault kept after compression and deduplication, and how long backup and Live Recovery restore took. Click either diagram to open the full-size SVG.</p>
+        </div>
+        <div class="shot-grid diagram-grid">
+          <figure class="shot">
+            <a href="assets/diagrams/storage-comparison.svg" target="_blank" rel="noopener noreferrer">
+              <img src="assets/diagrams/storage-comparison.svg" alt="Bar chart comparing raw disk size with IronVault repository storage: 2 GiB randomized disk stored 1.918 GiB (4.1% saved); 2 GiB MySQL SQL dump disk stored 274.91 MiB (86.6% saved, 7.45x smaller); 4 GiB MySQL InnoDB data disk stored 675.27 MiB (83.5% saved, 6.07x smaller); both MySQL snapshots combined stored 950.19 MiB (84.5% saved, 6.47x smaller)." loading="lazy" width="1280" height="720">
+            </a>
+            <figcaption><strong>Storage: structured data is ~6–7.5× smaller</strong>The MySQL SQL dump disk stored only 13.4% of its raw bytes and the InnoDB data disk 16.5%, compared with 95.9% for the deliberately high-entropy randomized disk. Colors show stored bytes versus the saved remainder; bars are normalized to each raw disk size.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="assets/diagrams/time-comparison.svg" target="_blank" rel="noopener noreferrer">
+              <img src="assets/diagrams/time-comparison.svg" alt="Grouped horizontal bar chart of measured backup and restore duration: 2 GiB randomized disk backup 240.77 s and restore 264 s; 2 GiB MySQL SQL dump disk backup about 236 s and restore 212 s; 4 GiB MySQL InnoDB data disk backup 510.05 s and restore not tested." loading="lazy" width="1280" height="720">
+            </a>
+            <figcaption><strong>Time: backup and near-full disk restore in minutes</strong>Each 2 GiB disk backed up in about 4 minutes; Live Recovery restored the 2 GiB SQL dump disk in 3m 32s (212 s) and the randomized disk in 4m 24s (264 s). The 4 GiB InnoDB data disk took 8m 30s (510.05 s) to back up; its restore was not separately tested.</figcaption>
+          </figure>
+        </div>
+        <p class="muted small" style="margin-top:14px">Timings include block scanning, chunking, SHA-256 hashing, Zstandard compression, HTTPS transfer, and disk I/O. Restore timings include block verification and writing the target disk. The SQL dump backup duration is approximate (~236 s) because its exact timer output was not captured; the randomized and InnoDB backup durations come from the agent's elapsed-time reports. See the screenshot gallery above and the <a href="https://github.com/IronVault-system/ironvault/blob/main/docs/windows-mysql-storage-test.md" target="_blank" rel="noopener noreferrer">full MySQL test report</a> for complete details and recovery verification.</p>
+      </div>
+    </section>
+
     <section class="section section-soft" id="architecture">
       <div class="container">
         <div class="section-head">
@@ -460,6 +486,7 @@ sudo ironvault-setup</code></pre>
         <ul class="footer-links">
           <li><a href="#features">Features</a></li>
           <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#results">Results</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="docs.html">Docs</a></li>

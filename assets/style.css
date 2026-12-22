@@ -481,6 +481,8 @@ tr:last-child td { border-bottom: 0; }
   gap: 18px;
   align-items: start;
 }
+.diagram-grid { grid-template-columns: 1fr; }
+.diagram-grid .shot a { background: #f4f7fb; }
 .shot {
   margin: 0;
   overflow: hidden;

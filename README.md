@@ -36,6 +36,7 @@ independently. No secrets or build artifacts are committed here.
 - `assets/style.css`, `assets/app.js` — responsive styling, theme toggle, copy buttons, repo-link wiring.
 - `assets/logo.svg` — project mark.
 - `assets/screenshots/` — Windows desktop app, restored Windows disk, Live Recovery GUI, and the 2 GiB randomized-disk and MySQL 8.4.7 structured-data storage-test screenshots from VM test runs.
+- `assets/diagrams/` — static SVG charts summarizing measured storage savings and backup/restore durations from the Windows storage tests.
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
 
 ## AI disclosure

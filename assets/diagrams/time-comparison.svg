@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">IronVault backup and restore time by test</title>
+  <desc id="desc">Grouped horizontal bars show measured backup and restore duration in seconds for the randomized 2 GiB test and the MySQL 8.4.7 SQL dump and InnoDB tests.</desc>
+  <rect width="1280" height="720" rx="0" fill="#f4f7fb"/>
+  <text x="40" y="55" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#0f1b2d" text-anchor="start">Backup and restore time: real VM measurements</text>
+  <text x="40" y="84" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#58677e" text-anchor="start">Elapsed time in seconds; bars start at zero. Shorter bars mean faster backup or recovery.</text>
+  <rect x="764" y="36" width="16" height="16" rx="4" fill="#1d6fd8"/>
+  <text x="788" y="49" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#0f1b2d" text-anchor="start">Backup (disk → snapshot)</text>
+  <rect x="990" y="36" width="16" height="16" rx="4" fill="#17805d"/>
+  <text x="1014" y="49" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#0f1b2d" text-anchor="start">Restore (snapshot → target)</text>
+  <line x1="334.0" y1="140" x2="334.0" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="334.0" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="start">0</text>
+  <line x1="455.2" y1="140" x2="455.2" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="455.2" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="middle">2m</text>
+  <line x1="576.4" y1="140" x2="576.4" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="576.4" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="middle">4m</text>
+  <line x1="697.6" y1="140" x2="697.6" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="697.5999999999999" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="middle">6m</text>
+  <line x1="818.8" y1="140" x2="818.8" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="818.8" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="middle">8m</text>
+  <line x1="940.0" y1="140" x2="940.0" y2="592" stroke="#d8e1ec" stroke-width="1" opacity="0.85"/>
+  <text x="940.0" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#58677e" text-anchor="end">10m</text>
+  <text x="40" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#58677e" text-anchor="start">Test disk / workload</text>
+  <text x="968" y="132" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#58677e" text-anchor="start">Time</text>
+  <text x="40" y="187" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f1b2d" text-anchor="start">2 GiB randomized mixed disk</text>
+  <text x="40" y="210" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#58677e" text-anchor="start">2.000 GiB raw · worst-case compression</text>
+  <rect x="334" y="191" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="191" width="243.2" height="24" rx="7" fill="#1d6fd8"/>
+  <text x="968" y="208" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1b2d" text-anchor="start">240.77 s</text>
+  <text x="968" y="225" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">4m 01s · 8.5 MiB/s raw</text>
+  <rect x="334" y="239" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="239" width="266.6" height="24" rx="7" fill="#17805d"/>
+  <text x="968" y="256" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1b2d" text-anchor="start">264 s</text>
+  <text x="968" y="273" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">4m 24s · 7.8 MiB/s raw</text>
+  <line x1="40" y1="305" x2="1240" y2="305" stroke="#d8e1ec" stroke-width="1" opacity="0.8"/>
+  <text x="40" y="335" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f1b2d" text-anchor="start">2 GiB MySQL SQL dump disk</text>
+  <text x="40" y="358" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#58677e" text-anchor="start">shopdb.sql 2,021.85 MiB · 14.9M rows</text>
+  <rect x="334" y="339" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="339" width="238.1" height="24" rx="7" fill="#1d6fd8"/>
+  <text x="968" y="356" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1b2d" text-anchor="start">~236 s</text>
+  <text x="968" y="373" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">3m 56s · ~8.7 MiB/s raw</text>
+  <rect x="334" y="387" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="387" width="214.1" height="24" rx="7" fill="#17805d"/>
+  <text x="968" y="404" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1b2d" text-anchor="start">212 s</text>
+  <text x="968" y="421" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">3m 32s · 9.7 MiB/s raw</text>
+  <line x1="40" y1="453" x2="1240" y2="453" stroke="#d8e1ec" stroke-width="1" opacity="0.8"/>
+  <text x="40" y="483" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0f1b2d" text-anchor="start">4 GiB MySQL InnoDB data disk</text>
+  <text x="40" y="506" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#58677e" text-anchor="start">MySQL data directory · 3.86 GiB</text>
+  <rect x="334" y="487" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="487" width="515.2" height="24" rx="7" fill="#1d6fd8"/>
+  <text x="968" y="504" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f1b2d" text-anchor="start">510.1 s</text>
+  <text x="968" y="521" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">8m 30s · 8.0 MiB/s raw</text>
+  <rect x="334" y="535" width="606" height="24" rx="7" fill="#dbe4f0" opacity="0.65"/>
+  <rect x="334" y="535" width="132" height="24" rx="7" fill="none" stroke="#a9b8cc" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="968" y="552" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#58677e" text-anchor="start">Not tested</text>
+  <text x="968" y="569" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#58677e" text-anchor="start">not tested</text>
+  <line x1="40" y1="613" x2="1240" y2="613" stroke="#d8e1ec" stroke-width="1" opacity="0.8"/>
+  <text x="40" y="636" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.6" font-weight="400" fill="#58677e" text-anchor="start">Backup times: randomized 240.77 s and InnoDB data 510.05 s were reported by the agent. SQL dump ≈236 s is derived from command start to snapshot commit (exact timer was not captured).</text>
+  <text x="40" y="657" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.6" font-weight="400" fill="#58677e" text-anchor="start">Restore windows: randomized 264 s (includes sync and partition re-read) and SQL dump 212 s inside Live Recovery. The 4 GiB InnoDB snapshot was backed up and verified, not separately restored.</text>
+  <text x="40" y="678" font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.6" font-weight="400" fill="#58677e" text-anchor="start">Throughput is raw disk MiB/s, derived from disk size divided by elapsed time; timings are from QEMU/KVM test VMs and include compression, HTTPS transfer, and disk I/O.</text>
+</svg>
